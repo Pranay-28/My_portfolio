@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neo-yellow: #FBFF48;
+  --color-neo-pink: #FF70A6;
+  --color-neo-blue: #3B82F6;
+  --color-neo-green: #33FF57;
+  --color-neo-purple: #A855F7;
+  --color-neo-orange: #FF9F1C;
+  --color-neo-red: #FF2A2A;
+  --color-neo-white: #FFFDF5;
+  --color-neo-black: #121212;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --shadow-hard: 4px 4px 0px 0px #000;
+  --shadow-hard-sm: 2px 2px 0px 0px #000;
+  --shadow-hard-lg: 8px 8px 0px 0px #000;
+  --shadow-hard-xl: 12px 12px 0px 0px #000;
+}
+
+@layer base {
+  body {
+    @apply overflow-x-hidden;
+    cursor: none;
+    background-color: #FFFDF5;
+    background-image:
+      radial-gradient(#000 1px, transparent 1px),
+      linear-gradient(to right, #e5e5e5 1px, transparent 1px),
+      linear-gradient(to bottom, #e5e5e5 1px, transparent 1px);
+    background-size: 40px 40px, 100px 100px, 100px 100px;
+    @apply text-neo-black font-display antialiased selection:bg-neo-black selection:text-neo-yellow scroll-smooth;
+  }
+
+  /* Ensure root also prevents overflow */
+  #root {
+    @apply overflow-x-hidden w-full;
+  }
+}
+
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .text-stroke-black {
+    -webkit-text-stroke: 3px black;
+  }
+
+  .marquee-container {
+    @apply overflow-hidden;
+  }
+
+  .marquee-content {
+    @apply flex w-max;
+    animation: scroll 40s linear infinite;
+  }
+
+  .marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes glitch-anim {
+    0% {
+      transform: translate(0)
+    }
+
+    20% {
+      transform: translate(-2px, 2px)
+    }
+
+    40% {
+      transform: translate(-2px, -2px)
+    }
+
+    60% {
+      transform: translate(2px, 2px)
+    }
+
+    80% {
+      transform: translate(2px, -2px)
+    }
+
+    100% {
+      transform: translate(0)
+    }
+  }
+}
